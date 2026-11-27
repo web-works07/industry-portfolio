@@ -1,0 +1,82 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:meta";
+
+// ==========================================
+// リキッドレイアウト用 計算関数
+// ==========================================
+
+// 数値から単位を取り除く関数 (100px → 100)
+@function strip-unit($number) {
+  @if meta.type-of($number) == "number" and not math.is-unitless($number) {
+    @return math.div($number, ($number * 0 + 1));
+  }
+  @return $number;
+}
+
+// 画面幅に対するサイズの割合(vw)を計算する関数
+// 第1引数: 基準となる画面幅 (例: $inner)
+// 第2引数: その時のフォントサイズ (例: 16)
+@function vw-root($window_width, $size) {
+  @return math.div($size, $window_width) * 100vw;
+}
+// ※名前を vw-root に変えました（以前作った vw() 関数と区別するため）
+
+//----------------------
+// inner-size
+//----------------------
+$inner: 1200px;       // コンテンツ幅
+$padding-pc: 25px;    // PC余白
+$padding-sp: 20px;    // SP余白
+
+//----------------------
+// fonts
+//----------------------
+$base-font-family: 'Noto Sans JP', sans-serif;
+$second-font-family: 'Noto Serif JP', serif;
+
+$regular: 300;
+$normal: 400;
+$medium: 500;
+$bold: 700;
+
+//----------------------
+// color
+//----------------------
+$black: #333;
+$white: #ece6e6;
+$blue: #00559d;
+$gray: #b3b0b0;
+$lightblue: #3d7eb4;
+$orange: #f39800;
+//----------------------
+// breakPoint
+//----------------------
+$breakpoints: (
+  xl: 1440,
+  lg: 1023,
+  md: 767,
+  sm: 600,
+);
+
+$mediaquerys: (
+  sm: "screen and (max-width: #{map.get($breakpoints, 'sm')}px)",
+  md: "screen and (max-width: #{map.get($breakpoints, 'md')}px)",
+  lg: "screen and (max-width: #{map.get($breakpoints, 'lg')}px)",
+  xl: "screen and (min-width: #{map.get($breakpoints, 'xl')}px)",
+);
+
+@mixin mq($mediaquery: md) {
+  @media #{map.get($mediaquerys, $mediaquery)} {
+    @content;
+  }
+}
+
+@function rem($pixels) {
+  // math.div(割られる数, 割る数) のように2つ引数が必要です
+  @if math.is-unitless($pixels) {
+    @return math.div($pixels, 16) * 1rem;
+  } @else {
+    @return math.div($pixels, 16px) * 1rem;
+  }
+}

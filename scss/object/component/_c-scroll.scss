@@ -1,0 +1,25 @@
+@use "../../foundation/setting" as *;
+
+.scroll-container {
+  width: 100%;
+  overflow-x: hidden;
+}
+.horizontal-wrap {
+  width: 150%;
+  @include mq("md") {
+    width: 100%;
+  }
+}
+.panel {
+  width: 25%;
+  @include mq("md") {
+    width: 100%;
+}
+
+}
+
+/* アニメーションさせたい要素の初期状態 */
+.fade-item {
+  opacity: 0; /* 透明 */
+  transform: translateY(50px); /* 少し下に配置 */
+}

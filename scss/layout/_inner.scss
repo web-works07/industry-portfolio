@@ -1,0 +1,10 @@
+@use "../foundation/setting" as *;
+
+.l-inner {
+  width: 100%;
+  max-width: $inner;
+  padding-right: $padding-pc;
+  padding-left: $padding-pc;
+  margin-right: auto;
+  margin-left: auto;
+}

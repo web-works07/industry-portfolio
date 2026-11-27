@@ -1,0 +1,256 @@
+@use "../../foundation/setting" as *;
+
+// --- 会社概要 --- //
+// 変数
+$brand-navy: #1a2b3c;
+$accent-blue: $blue;
+$text-main: #333;
+$bg-light: #f9f9f9;
+$border-gray: #e0e0e0;
+
+.company-section {
+  padding: 80px 20px;
+  background-color: #fff;
+  color: $text-main;
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: $brand-navy;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: $accent-blue;
+    letter-spacing: 0.1em;
+    margin-bottom: 50px;
+    font-weight: bold;
+  }
+}
+
+.profile-list {
+  border-top: 2px solid $brand-navy;
+  margin-bottom: 40px;
+
+  .profile-row {
+    display: flex;
+    border-bottom: 1px solid $border-gray;
+    background: #fff;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $bg-light;
+    }
+
+    dt {
+      width: 250px;
+      padding: 20px 30px;
+      background-color: $bg-light;
+      color: $brand-navy;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    dd {
+      flex: 1;
+      padding: 20px 30px;
+      line-height: 1.8;
+      margin-left: 0;
+
+      .map-link {
+        display: inline-block;
+        margin-top: 5px;
+        font-size: 0.9rem;
+        color: $accent-blue;
+        text-decoration: underline;
+        &:hover {
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+.map-container {
+  width: 100%;
+  height: 400px;
+  background-color: $border-gray;
+  border-radius: 4px;
+  overflow: hidden;
+
+  .map-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+    color: #999;
+    border: 1px dashed #ccc;
+  }
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+}
+
+// レスポンシブ（スマホ対応）
+@media (max-width: 768px) {
+  .profile-list {
+    .profile-row {
+      flex-direction: column;
+
+      dt {
+        width: 100%;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      dd {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .map-container {
+    height: 300px;
+  }
+}
+
+// --- 沿革 --- //
+// 変数
+$brand-navy: #1a2b3c;
+$accent-blue: #3498db;
+$border-light: #e0e0e0;
+$text-sub: #777;
+
+.history-section {
+  padding: 80px 20px;
+  background-color: #fcfcfc;
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding: 40px 0;
+
+  // 中央の縦線
+  &::before {
+    content: "";
+    position: absolute;
+    left: 150px; // 年の部分の幅に合わせる
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: $border-light;
+  }
+
+  .timeline-item {
+    display: flex;
+    margin-bottom: 50px;
+    position: relative;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // 縦線上の丸い点
+    &::after {
+      content: "";
+      position: absolute;
+      left: 146px; // (150px - 線の幅半分) 辺りに調整
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      border: 2px solid $brand-navy;
+      border-radius: 50%;
+      z-index: 1;
+    }
+  }
+}
+
+.timeline-year {
+  width: 120px;
+  flex-shrink: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: $brand-navy;
+  text-align: right;
+  padding-right: 50px; // 線との距離
+
+  span {
+    display: block;
+    font-size: 0.8rem;
+    color: $text-sub;
+    font-weight: normal;
+    margin-top: 5px;
+  }
+}
+
+.timeline-content {
+  flex: 1;
+  padding-top: 5px;
+  margin-left: rem(64);
+
+  .timeline-event {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: $brand-navy;
+  }
+
+  p {
+    line-height: 1.7;
+    color: #555;
+    font-size: 0.95rem;
+  }
+}
+
+// レスポンシブ対応（スマホで見やすく）
+@media (max-width: 600px) {
+  .timeline {
+    &::before {
+      left: 20px; // 線を左端に寄せる
+    }
+
+    .timeline-item {
+      flex-direction: column;
+      padding-left: 50px; // 線と文字のスペース
+
+      &::after {
+        left: 16px; // 線に合わせて点を調整
+      }
+    }
+
+    .timeline-year {
+      width: 100%;
+      text-align: left;
+      padding-right: 0;
+      margin-bottom: 5px;
+      font-size: 1.3rem;
+
+      span {
+        display: inline-block;
+        margin-left: 10px;
+        margin-top: 0;
+      }
+    }
+  }
+}

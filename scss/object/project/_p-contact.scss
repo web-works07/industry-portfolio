@@ -1,0 +1,90 @@
+@use "../../foundation/setting" as *;
+
+#p-contact {
+  margin-bottom: rem(300);
+
+  @include mq("md") {
+    margin-bottom: rem(150);
+}
+
+}
+.p-contact__contents {
+  display: flex;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.p-contact__area {
+  width: 50%;
+  background-color: $blue;
+  color: $white;
+  text-align: center;
+  padding: rem(100);
+  // hoverを外した時にゆっくり戻る 元の元素に書くのがコツ　//
+  transition: all 0.5s ease;
+
+  @include mq("md") {
+    width: 100%;
+    padding: rem(70) 0;
+  }
+}
+
+// .p-contact__area:hover {
+//   background-color: $lightblue;
+//   position: relative;
+//   bottom: rem(10);
+//   /* ホバー時に文字を1.1倍に拡大 */
+//   transform: scale(1.1);
+//   /* 文字の拡大を滑らかに */
+//   transition: transform 0.5s ease;
+// }
+
+.p-contact__text {
+  // hoverを外した時にゆっくり戻る 元の元素に書くのがコツ　//
+  transition: all 0.5s ease;
+}
+.p-contact__area:hover p {
+  /* ホバー時に文字を1.1倍に拡大 */
+  transform: scale(1.1);
+  /* 文字の拡大を滑らかに */
+  transition: transform 0.5s ease;
+}
+
+.p-contact__address {
+  width: 50%;
+  background-color: $gray;
+  text-align: center;
+  padding-top: rem(50);
+
+  @include mq("md") {
+    width: 100%;
+    padding: rem(20);
+  }
+}
+
+.p-contact__address-contents {
+  font-size: rem(14);
+  margin-bottom: rem(10);
+}
+
+.p-contact__address-tel {
+  font-weight: bold;
+  font-size: rem(30);
+  margin-bottom: rem(20);
+}
+
+.p-contact__circle {
+  display: inline-block;
+  width: rem(50);
+  height: rem(50);
+  background-color: $gray;
+  border-radius: 50%;
+  padding: rem(10);
+  margin-left: rem(20);
+}
+
+.p-contact__area:hover .p-contact__circle {
+  background-color: $orange;
+}

@@ -1,0 +1,143 @@
+@use "../../foundation/setting" as *;
+
+#p-news {
+  display: flex;
+  margin-top: rem(300);
+
+  @include mq("md") {
+    flex-direction: column;
+    margin-top: rem(100);
+  }
+}
+
+.p-news-list__line {
+  display: flex;
+  padding: rem(15);
+  align-items: center;
+  border-bottom: rem(3) solid $gray;
+
+  @include mq("md") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.p-news-list li {
+  margin-left: rem(150);
+
+  @include mq("md") {
+    margin-left: 0;
+  }
+}
+
+.p-news-list li:first-child {
+  border-top: rem(3) solid $gray;
+}
+
+.p-news-list__data {
+  width: 20%;
+  letter-spacing: rem(0.1);
+  font-weight: bold;
+}
+
+.p-news-list__h1 {
+  width: 70%;
+
+  @include mq("md") {
+    width: 100%;
+  }
+}
+
+.circle {
+  width: 10%;
+  width: rem(50);
+  height: rem(50);
+  background-color: $blue;
+  border-radius: 50%;
+  padding: rem(10);
+}
+
+.p-news-list__item a:hover .circle {
+  background-color: $gray;
+}
+
+.p-news-list__line.--second::after {
+  content: "";
+  display: inline-block;
+  width: rem(50);
+  height: rem(50);
+  background: url(../images/arrow.png) 0 center no-repeat;
+  background-size: rem(30);
+  background-position: center;
+  background-color: $blue;
+  border-radius: 50%;
+  padding: rem(10);
+
+  @include mq("md") {
+    margin-left: auto;
+  }
+}
+
+.p-news-list__item a:hover .p-news-list__line.--second::after {
+  background-color: $gray;
+  /* ホバー時に文字を1.1倍に拡大 */
+  transform: scale(1.1);
+
+  /* 文字の拡大を滑らかに */
+  transition: transform 0.3s ease;
+}
+
+
+.p-news__list-more {
+  display: flex;
+  column-gap: rem(10);
+  align-items: center;
+  margin-top: rem(50);
+  margin-left: rem(10);
+  // text-decoration: underline;
+  // text-decoration-thickness: rem(2);
+  // text-underline-offset: rem(10);
+
+  // hoverを外した時にゆっくり戻る 元の元素に書くのがコツ　//
+  transition: all 0.3s ease;
+
+  @include mq("md") {
+    align-items: center;
+    margin-left: auto;
+    margin-top: 0;
+    margin-bottom: rem(50);
+  }
+}
+
+.p-news__list-more:hover {
+  color: $orange;
+  text-decoration-color: $black;
+  /* ホバー時に文字を1.1倍に拡大 */
+  transform: scale(1.1);
+  /* 文字の拡大を滑らかに */
+  transition: transform 0.3s ease;
+}
+
+.p-news__headline {
+  @include mq("md") {
+    display: flex;
+  }
+}
+
+.p-news__list-more::after {
+  content: "";
+  display: inline-block;
+  width: rem(50);
+  height: rem(50);
+  background: url(../images/arrow.png) 0 center no-repeat;
+  background-size: rem(30);
+  background-position: center;
+  background-color: $blue;
+  border-radius: 50%;
+  padding: rem(10);
+  transition: background-color 0.3s ease; /* 0.3秒かけて変化 */
+}
+
+.p-news__list-more:hover::after {
+  background-color: $orange;
+}

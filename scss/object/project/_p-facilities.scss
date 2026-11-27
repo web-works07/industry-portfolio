@@ -1,0 +1,51 @@
+@use "../../foundation/setting" as *;
+
+.p-facilities {
+  overflow: hidden;
+  @include mq("md") {
+    overflow: visible;
+}
+
+}
+
+.p-circle__contents {
+  // 円のサイズ指定　//
+  width: rem(450);
+  height: rem(450);
+
+  // 背景色と文字色　//
+  background-color: $blue;
+  color: $white;
+
+  // 正円にするための設定　//
+  border-radius: 50%;
+
+  // 文字の中央配置//
+  text-align: center;
+  padding-top: rem(160);
+  padding-bottom: rem(150);
+
+  @include mq("md") {
+    margin: 0 auto;
+    width: 60%;
+    height: auto;
+}
+
+}
+
+.p-circle__text-contents {
+  font-size: rem(20);
+  margin-bottom: rem(30);
+}
+
+// 横並び //
+.p-facilities__contents {
+  display: flex;
+  margin-top: rem(50);
+
+  @include mq("md") {
+flex-direction: column;
+row-gap: rem(20);
+}
+
+}

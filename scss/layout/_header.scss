@@ -1,0 +1,176 @@
+@use "../foundation/setting" as *;
+
+#l-header {
+  display: flex;
+  justify-content: space-between;
+  padding: rem(20);
+  background-color: $blue;
+  align-items: center;
+  color: $white;
+
+  @include mq("md") {
+    position: fixed;
+    z-index: 8;
+    width: 100%;
+  }
+}
+
+.l-header__logo {
+  font-size: rem(24);
+}
+
+.l-header__nav {
+  display: flex;
+  column-gap: rem(10);
+
+  @include mq("md") {
+    display: none;
+  }
+}
+
+.l-header__nav-menu {
+  display: flex;
+  column-gap: rem(20);
+  align-items: center;
+
+  // ハンバーガー内 //
+  @include mq("md") {
+    flex-direction: column;
+    row-gap: rem(20);
+    margin: rem(30);
+  }
+}
+
+.l-header__nav-button {
+  display: flex;
+  column-gap: rem(10);
+
+    // ハンバーガー内 //
+  @include mq("md") {
+    flex-direction: column;
+    row-gap: rem(20);
+    width: 100%;
+    align-items: center;
+    margin: 0 auto;
+  }
+}
+
+.l-header__nav-button a {
+  display: inline-block;
+  background-color: $lightblue;
+  border-radius: 100px;
+  width: rem(157);
+  align-items: center;
+  text-align: center;
+  padding: rem(20) rem(10);
+
+  // hoverを外した時にゆっくり戻る 元の元素に書くのがコツ　//
+  transition: all 0.5s ease;
+}
+
+.l-header__nav-button a:hover {
+  /* ホバー時に文字を1.1倍に拡大 */
+  transform: scale(1.1);
+  /* 文字の拡大を滑らかに */
+  transition: transform 0.3s ease;
+
+  background-color: $orange;
+}
+
+// 下線　動き //
+.l-header__nav-menu li {
+  position: relative;
+  // 下線が綺麗に出るようにする
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    // テキストのすぐ下
+    bottom: -3px;
+    // 初期状態は幅ゼロ
+    width: 0;
+    // 線の太さ
+    height: 2px;
+    // 好きな色に変えられる
+    background-color: $white;
+    //width を0.5秒かけてなめらかに（ease）変化させるよ、のアニメーション//
+    transition: width 0.5s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// hamburger //
+/* JSでクラスをつける対象は .l-header__nav */
+.l-header__nav {
+  display: flex; /* 初期状態（スマホ時） */
+
+  /* 開いた時の表示 */
+  &.is-open {
+    display: block;
+    position: fixed;
+    top: 0; /* ヘッダーの高さに合わせる */
+    right: 0;
+    width: 50%;
+    height: 100vh;
+    padding-top: rem(50);
+    background: rgba(0, 0, 0, 0.8); /* 例えば背景を暗くするなど */
+    z-index: 90;
+  }
+
+  /* spでは消えるようにする */
+  @include mq("md") {
+    display: none;
+  }
+}
+
+.l-header__hamburger {
+  display: none;
+  width: rem(30);
+  height: rem(22);
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  // メニューより上に来るように
+  z-index: 100;
+
+  @include mq("md") {
+    display: flex;
+  }
+}
+
+.l-header__hamburger span {
+  display: block;
+  height: rem(3);
+  // 線の色
+  background-color: $white;
+  border-radius: rem(2);
+  /* 追記：アニメーションを滑らかにする */
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.l-header__nav-menu.is-open {
+  display: block;
+}
+
+// spanを×印にする
+.l-header__hamburger.is-open span:nth-child(1) {
+  /* 1番目の棒を45度回転させ、位置を調整 */
+  transform: translateY(rem(9.5)) rotate(45deg);
+}
+
+.l-header__hamburger.is-open span:nth-child(2) {
+  /* 2番目の棒は透明にして消す */
+  opacity: 0;
+}
+
+.l-header__hamburger.is-open span:nth-child(3) {
+  /* 3番目の棒を逆方向に45度回転させ、位置を調整 */
+  transform: translateY(rem(-9.5)) rotate(-45deg);
+}

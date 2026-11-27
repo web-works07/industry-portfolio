@@ -1,0 +1,72 @@
+@use "../../foundation/setting" as *;
+
+.p-strengths__contents-area {
+  display: flex;
+  align-items: center;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.p-strengths__contents-area p {
+  @include mq("md") {
+    font-size: rem(14);
+  }
+}
+
+.p-strengths__contents-area02 {
+  display: flex;
+  align-items: center;
+
+  @include mq("md") {
+    flex-direction: column-reverse;
+  }
+}
+
+.p-strengths__contents-area02 p {
+  @include mq("md") {
+    font-size: rem(14);
+  }
+}
+
+.p-strengths__contents-title {
+  font-size: rem(20);
+  font-weight: bold;
+  margin-bottom: rem(40);
+  text-align: center;
+
+  @include mq("md") {
+    margin-bottom: rem(10);
+    font-size: rem(18);
+  }
+}
+
+.p-strengths__text-contents {
+  width: 50%;
+  padding: 0 rem(100);
+
+  @include mq("md") {
+    width: 100%;
+    padding-top: rem(80);
+    padding-bottom: rem(5);
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+// 一番上だけtop50px
+.p-strengths__contents-area:first-child .p-strengths__text-contents {
+  @include mq("md") {
+    padding-top: rem(50);
+}
+}
+
+.p-strengths__img {
+  width: 50%;
+
+  @include mq("md") {
+    width: 100%;
+    padding: 0;
+  }
+}

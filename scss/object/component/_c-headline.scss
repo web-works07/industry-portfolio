@@ -1,0 +1,68 @@
+@use "../../foundation/setting" as *;
+
+// whoweare //
+.c-headline {
+  display: flex;
+  align-items: center;
+  column-gap: rem(300);
+  margin-top: rem(200);
+  margin-bottom: rem(50);
+
+  @include mq("md") {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: rem(100);
+    margin-bottom: rem(30);
+  }
+}
+.p-section-title br {
+  @include mq("md") {
+    display: none;
+  }
+}
+
+// 事業内容　当社の強み　設備紹介
+.c-headline.--250 {
+  column-gap: rem(250);
+
+  @include mq("md") {
+    margin-bottom: 0;
+  }
+}
+
+// 採用情報 お問い合わせ
+.c-headline__second {
+  margin-top: rem(200);
+  margin-bottom: rem(50);
+
+  @include mq("md") {
+    margin-top: rem(100);
+    margin-bottom: rem(10);
+  }
+}
+
+// span
+.c-heading {
+  @include mq("md") {
+    margin-bottom: rem(10);
+  }
+}
+
+// 共通 //
+.p-section-title {
+  font-weight: bold;
+}
+
+.p-en-title {
+  color: $blue;
+  @include mq("md") {
+    font-size: rem(12);
+  }
+}
+
+.p-sub-text {
+  @include mq("md") {
+    margin: 0 auto;
+    font-size: rem(14);
+  }
+}

@@ -1,0 +1,147 @@
+@use "../../foundation/setting" as *;
+
+// 変数定義
+$primary-color: $blue; // 信頼感のあるネイビー
+$accent-color: $orange;  // アクションを促すオレンジ
+$bg-color: #f8f9fa;
+$border-color: #ced4da;
+$required-color: #e74c3c;
+
+.contact-section {
+  padding: 80px 20px;
+  background-color: $bg-color;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .section-title {
+    text-align: center;
+    color: $primary-color;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    position: relative;
+    
+    &::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: $accent-color;
+      margin: 15px auto;
+    }
+  }
+
+  .section-lead {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+}
+
+.contact-form {
+  .form-group {
+    margin-bottom: 25px;
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: $primary-color;
+
+      .badge-required {
+        background: $required-color;
+        color: #fff;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 3px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid $border-color;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        background-color: #fff;
+      }
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 5px;
+    }
+  }
+
+  .form-agreement {
+    text-align: center;
+    margin: 30px 0;
+    
+    label {
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    a {
+      color: $primary-color;
+      text-decoration: underline;
+    }
+  }
+
+  .form-submit {
+    text-align: center;
+
+    .submit-btn {
+      background-color: $primary-color;
+      color: #fff;
+      padding: 16px 60px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+
+      &:hover {
+        background-color: $lightblue;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+
+// レスポンシブ対応
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 40px 15px;
+    
+    .container {
+      padding: 20px;
+    }
+    
+    .submit-btn {
+      width: 100%;
+    }
+  }
+}

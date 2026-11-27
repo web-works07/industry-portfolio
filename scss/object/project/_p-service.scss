@@ -1,0 +1,60 @@
+@use "../../foundation/setting" as *;
+
+.p-service__title {
+  margin-bottom: rem(10);
+  font-weight: bold;
+  color: $blue;
+
+  @include mq("md") {
+    font-size: rem(18);
+    margin-top: rem(80);
+    margin-bottom: rem(5);
+  }
+}
+
+// 一番上だけtop50px
+.p-service__contents:first-child .p-service__title {
+  @include mq("md") {
+    margin-top: rem(50);
+  }
+}
+
+.p-service__area {
+  display: flex;
+  flex-wrap: wrap;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.p-service__area p {
+  @include mq("md") {
+    font-size: rem(14);
+  }
+}
+
+.p-service__contents {
+  width: 50%;
+  padding: rem(50);
+
+  @include mq("md") {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.p-service__card-text {
+  text-align: center;
+  margin-bottom: rem(15);
+
+  @include mq("md") {
+    margin-bottom: rem(5);
+  }
+}
+
+.p-service__contents p br {
+  @include mq("md") {
+    display: none;
+  }
+}

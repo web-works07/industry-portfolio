@@ -1,0 +1,26 @@
+@use "../../foundation/setting" as *;
+
+.p-mv {
+  position: relative;
+}
+
+.p-hero__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+
+  color: $white;
+  font-size: rem(36);
+  font-family:
+    "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "游明朝", "YuMincho",
+    "MS PMincho", "MS Mincho", serif;
+
+  @include mq("md") {
+    font-size: rem(18);
+    width: 100%;
+    text-align: center;
+  }
+}

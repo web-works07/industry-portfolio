@@ -1,0 +1,43 @@
+@use "../../foundation/setting" as *;
+
+.p-section-title {
+  font-size: rem(24);
+  font-weight: bold;
+}
+
+.p-en-title {
+  font-size: rem(14);
+  color: $blue;
+}
+
+.p-whoweare__img {
+  display: flex;
+  column-gap: rem(77);
+
+  @include mq("md") {
+    flex-direction: column;
+    row-gap: rem(50);
+  }
+}
+
+.p-whoweare__description {
+  text-align: left;
+  padding-top: rem(100);
+  padding-inline: rem(150);
+
+  @include mq("md") {
+    padding-top: rem(50);
+    padding-inline: 0;
+    font-size: rem(14);
+  }
+}
+
+.p-whoweare__description p {
+  margin-bottom: rem(10);
+}
+
+#p-whoweare p br {
+  @include mq("md") {
+    display: none;
+  }
+}

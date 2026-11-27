@@ -1,0 +1,101 @@
+@use "../foundation/setting" as *;
+
+#l-footer {
+  margin-top: rem(100);
+  background-color: $black;
+  color: $white;
+}
+
+
+// 横並び
+.l-footer__nav_menu {
+  display: flex;
+  column-gap: rem(200);
+}
+
+// 1列目
+.l-footer__address {
+  padding-top: rem(20);
+}
+
+.l-footer__logo {
+  font-size: rem(30);
+}
+
+.l-footer__address_list ul {
+  padding-top: rem(100);
+
+  @include mq("md") {
+    padding-top: rem(30);
+  }
+}
+
+.l-footer__address_list li {
+  padding-bottom: rem(30);
+}
+
+// ２列目
+.l-footer__right {
+  display: flex;
+  column-gap: rem(200);
+
+  @include mq("md") {
+    display: none;
+  }
+}
+
+.l-footer__right dl {
+  margin-bottom: rem(20);
+}
+
+.l-footer__right dt {
+  background: url(../images/footer_arrow01.png) 0 center no-repeat;
+  padding-left: rem(12);
+
+  padding-bottom: rem(5);
+  @include mq("md") {
+    background: none;
+  }
+}
+
+.l-footer__right dd li {
+  background: url(../images/footer_arrow02.png) 0 center no-repeat;
+  padding-left: rem(12);
+  margin-left: rem(30);
+  padding-bottom: rem(5);
+}
+
+.l-footer__right a {
+  position: relative;
+  // 下線が綺麗に出るようにする
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    // テキストのすぐ下
+    bottom: -3px;
+    // 初期状態は幅ゼロ
+    width: 0;
+    // 線の太さ
+    height: 2px;
+    // 好きな色に変えられる
+    background-color: $white;
+    //width を0.5秒かけてなめらかに（ease）変化させるよ、のアニメーション//
+    transition: width 0.5s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+#l-footer p {
+  text-align: center;
+  padding: rem(30);
+
+  @include mq("md") {
+    font-size: rem(10);
+  }
+}

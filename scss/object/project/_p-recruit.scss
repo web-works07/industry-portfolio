@@ -1,0 +1,57 @@
+@use "../../foundation/setting" as *;
+
+.p-recruit__img {
+  position: relative;
+}
+
+.p-recruit__text {
+  position: absolute;
+  top: 30%;
+  left: 80%;
+  transform: translate(-30%,-80%);
+  color: $white;
+  width: 100%;
+  font-size: rem(24);
+
+  @include mq("md") {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: rem(16);
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.p-recruit__line {
+  position: absolute;
+  top: 75%;
+  right: 20%;
+  transform: translate(-75% -20%);
+
+  color: $white;
+  font-size: rem(20);
+
+  text-decoration: underline;
+  text-decoration-color: $white;
+  text-decoration-thickness: rem(2);
+  text-underline-offset: rem(10);
+
+  // hoverを外した時にゆっくり戻る 元の元素に書くのがコツ　//
+  transition: all 0.5s ease;
+
+  @include mq("md") {
+    font-size: rem(14);
+}
+}
+
+.p-recruit__line:hover {
+  color: $orange;
+  /* ホバー時に文字を1.1倍に拡大 */
+  transform: scale(1.1);
+
+  /* 文字の拡大を滑らかに */
+  transition: transform 0.3s ease;
+}
+
